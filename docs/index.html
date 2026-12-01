@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Wye is a Salesforce runtime analysis workspace for working across Orgs, understanding access, and exploring metadata relationships.">
+  <title>Wye — Salesforce Runtime Analysis Workspace</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--line:#26364d;--text:#edf3fb;--muted:#a7b6c9;--accent:#78a9ff;--green:#76d6b1}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1b3453 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    header{padding:24px 0;border-bottom:1px solid #ffffff12}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-size:20px;font-weight:750;letter-spacing:.08em;color:#fff}.navlinks{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+    .hero{padding:104px 0 88px;max-width:850px}.eyebrow{color:var(--green);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,72px);line-height:1.05;letter-spacing:-.045em;margin:20px 0}.hero p{font-size:19px;color:var(--muted);max-width:740px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-block;padding:11px 18px;border:1px solid var(--line);border-radius:8px;font-weight:650}.btn.primary{background:#dceaff;color:#102039;border-color:#dceaff}
+    section{padding:64px 0;border-top:1px solid #ffffff12}h2{font-size:30px;letter-spacing:-.025em;margin:0 0 12px} .intro{color:var(--muted);max-width:720px;margin:0 0 30px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#142238,#101a2a);border:1px solid var(--line);border-radius:12px;padding:24px}.card h3{margin:0 0 8px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:15px}.tag{display:inline-block;color:var(--green);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+    .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 34px}.principles strong{display:block;margin-bottom:4px}.principles p{margin:0;color:var(--muted)}
+    .status{border:1px solid var(--line);background:#101b2c;border-radius:12px;padding:24px;color:var(--muted)}.status strong{color:var(--text)}
+    footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid #ffffff12}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:760px){.hero{padding:76px 0 64px}.grid{grid-template-columns:1fr}.principles{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:14px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./">WYE</a><nav class="navlinks" aria-label="Main navigation"><a href="#capabilities">Capabilities</a><a href="#principles">Principles</a><a href="https://github.com/ericann/WYE/blob/main/ROADMAP.md">Roadmap</a><a href="https://github.com/ericann/WYE">GitHub</a></nav></div></header>
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">Salesforce Runtime Analysis Workspace</div>
+    <h1>Understand your Salesforce Org.<br>Work with context.</h1>
+    <p>Wye brings multi-Org operations and Salesforce analysis into one workspace — helping teams investigate access, understand metadata relationships, and make better-informed technical decisions.</p>
+    <div class="actions"><a class="btn primary" href="https://github.com/ericann/WYE">Explore Wye on GitHub</a><a class="btn" href="https://github.com/ericann/WYE/blob/main/ROADMAP.md">View product roadmap</a></div>
+  </div>
+  <section id="capabilities"><div class="wrap">
+    <h2>Built around Salesforce work</h2>
+    <p class="intro">Wye is designed as a runtime workspace, not a collection of disconnected utilities. Its product direction is organized around a shared Org context and composable analysis capabilities.</p>
+    <div class="grid">
+      <article class="card"><span class="tag">Runtime foundation</span><h3>Multi-Org Workspace</h3><p>Organize Salesforce Org sessions and keep operations associated with the intended Org context.</p></article>
+      <article class="card"><span class="tag">Core analysis</span><h3>Permission Analysis</h3><p>Understand access across Object, Field, and Record levels, with an emphasis on effective access and the sources behind it.</p></article>
+      <article class="card"><span class="tag">Core analysis</span><h3>Reference Analysis</h3><p>Explore relationships among Salesforce resources and metadata through evidence-aware relationship semantics.</p></article>
+    </div>
+    <p class="intro" style="margin-top:22px">The scope and delivery status of evolving analysis capabilities are tracked in the public roadmap. Planned functionality is not represented as already shipped.</p>
+  </div></section>
+  <section id="principles"><div class="wrap">
+    <h2>Designed for reliable investigation</h2>
+    <p class="intro">The workspace is guided by a small set of architectural principles.</p>
+    <div class="principles">
+      <div><strong>Context before action</strong><p>Make the target Org and working context explicit before executing an operation.</p></div>
+      <div><strong>Analysis over tool accumulation</strong><p>Organize capabilities around understanding an Org, rather than simply adding isolated utilities.</p></div>
+      <div><strong>Evidence-aware explanations</strong><p>Distinguish observed facts, confirmed relationships, inferred results, and unresolved information.</p></div>
+      <div><strong>Core independent of UI</strong><p>Keep Salesforce domain analysis separate from presentation so capabilities can serve different clients.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <h2>Project status</h2>
+    <div class="status"><strong>Wye is evolving.</strong> The public repository documents the product direction, high-level architecture, and selected public work. Current availability depends on the release and the connected Salesforce Org's permissions. See the <a href="https://github.com/ericann/WYE/blob/main/ROADMAP.md">roadmap</a> for staged direction and the <a href="https://github.com/ericann/WYE/blob/main/ARCHITECTURE.md">architecture overview</a> for system boundaries.</div>
+  </div></section>
+  <section><div class="wrap">
+    <h2>Explore the project</h2>
+    <p class="intro">Follow development, review the public technical overview, or share feedback.</p>
+    <div class="actions"><a class="btn" href="https://github.com/ericann/WYE">Source & project</a><a class="btn" href="https://github.com/ericann/WYE/issues">Issues & feedback</a><a class="btn" href="https://github.com/ericann/WYE/blob/main/Privacy%20Policy.md">Privacy policy</a></div>
+  </div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Wye Project</span><span>Salesforce Runtime Analysis Workspace · <a href="https://github.com/ericann/WYE">GitHub</a></span></div></footer>
+</body></html>
