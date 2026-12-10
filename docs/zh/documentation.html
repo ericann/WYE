@@ -10,8 +10,8 @@
 
 <h2 id="orgs">2. 连接与管理 Salesforce Org</h2>
 <h3>连接一个 Org</h3><ol><li>在 Wye Side Panel 中打开 <strong>Settings</strong>。</li><li>在 <strong>Org Connection Management</strong> 区域选择连接方式。</li><li>选择 <strong>Sandbox</strong>，通过 Salesforce 测试环境登录入口授权；选择 <strong>Production</strong>，通过生产环境登录入口授权。</li><li>点击 <strong>Launch OAuth</strong>。</li><li>按 Salesforce 提示完成登录并批准授权。</li><li>授权流程返回 Wye 后，确认该 Org 出现在 <strong>Org List</strong> 中。</li></ol>
-<p>可以重复上述步骤连接多个 Org。每个已连接 Org 都会单独显示在列表中。当前版本支持 Sandbox 和 Production OAuth 流程；Follow Opened Org 尚不是可用的连接方式。</p>
-<h3>识别和切换 Org</h3><ul><li><strong>Org Host</strong>：Salesforce Org 对应的 Host。</li><li><strong>Alias</strong>：可编辑的显示名称，例如 <code>Production</code>、<code>UAT</code> 或 <code>Dev</code>。</li><li><strong>Group</strong>：可编辑的分组标签，用于整理多个 Org。</li><li>使用 Settings 中的 <strong>Connection</strong> 选择器切换当前 Active Org。</li></ul>
+<p>可以重复上述步骤连接多个 Org。每个已连接 Org 都会单独显示在列表中。Wye 支持 Sandbox、Production 和 Follow Opened Org OAuth 流程。使用 <strong>Follow Opened Org</strong> 前，先在当前活动浏览器标签页打开目标 Salesforce Org，再选择该连接方式并启动 OAuth。Wye 会根据 Lightning/My Domain 地址确定授权主机。</p>
+<h3>识别和切换 Org</h3><ul><li><strong>Org Host</strong>：Salesforce Org 对应的 Host。</li><li><strong>Alias</strong>：可编辑的显示名称，例如 <code>Production</code>、<code>UAT</code> 或 <code>Dev</code>。</li><li><strong>Group</strong>：可编辑的分组标签，用于整理多个 Org。</li><li>使用 Settings 中的 <strong>Connection</strong> 选择器，或 Org List 中的 <strong>Switch</strong> 操作切换当前 Active Org。</li></ul><h3>移除已连接的 Org</h3><p>在 Settings → Org List 中，选择目标连接的 <strong>Remove</strong> 操作。如果移除的是当前 Active Org，Wye 会切换到另一个已保存的 Org；如果没有其他 Org，则清除当前连接。此操作只会删除 Wye 保存的 OAuth 连接，不会删除 Salesforce Org 或其中的数据。</p>
 <p>Alias 和 Group 用于整理 Org 列表。授权过期时，可以在 Settings 中重新连接该 Org。</p>
 <h3>Workspace 的目标 Org</h3><p>Workspace 有独立的 <strong>Execute in</strong> 选择器：</p><ul><li><strong>Default · Follow Side Panel</strong>：跟随 Side Panel 当前选中的 Org。</li><li>选择列表中的某个已连接 Org：将 Workspace 操作固定到该 Org。</li></ul><p>执行请求前，在这里选择目标 Org。默认选项会跟随 Side Panel 当前选择。</p>
 
@@ -56,7 +56,7 @@
 <p>在 Fields 范围内，可以输入 <code>Account.Name</code> 这样的限定名称，将搜索限制在指定 Object。未限定 Object 的字段搜索只覆盖可查询且可检索的 Objects。当前 Permission Set 搜索只返回自定义 Permission Sets。搜索结果取决于当前 Org 中可用的 Metadata，以及已连接 Salesforce 用户的访问范围。</p>
 
 <h2 id="troubleshooting">8. 问题排查</h2>
-<h3>Wye 没有显示预期的 Org</h3><ul><li>打开 Settings → Org Connection Management，为目标 Production 或 Sandbox 环境完成 OAuth。</li><li>确认 OAuth 流程已返回 Wye，并且 Org 出现在 Org List 中。</li><li>检查顶部 Active Org，以及 Workspace 的 Execute in 选择器。</li></ul>
+<h3>Wye 没有显示预期的 Org</h3><ul><li>打开 Settings → Org Connection Management，为目标 Production 或 Sandbox 环境完成 OAuth，或在目标 Org 已打开的情况下使用 Follow Opened Org。</li><li>确认 OAuth 流程已返回 Wye，并且 Org 出现在 Org List 中。</li><li>检查顶部 Active Org，以及 Workspace 的 Execute in 选择器。</li></ul>
 <h3>Workspace 提示 Side Panel 不可用</h3><p>重新打开 Wye Side Panel，并在使用 Workspace 时保持其打开。Workspace 依赖 Side Panel Host 提供 Salesforce Session 和 Core 服务。</p>
 <h3>SOQL 或 REST 请求失败</h3><p>检查目标 Org、SOQL 语法或 REST 资源路径、HTTP 方法、请求 Body，以及当前 Salesforce 用户的 API 权限。</p>
 <h3>Permission Analysis 无法执行或返回不完整数据</h3><p>检查所选场景是否提供必需的 Users、Objects 和/或 Records。等待 Object/Field 元数据加载完成。确认 ID 和 URL 属于当前 Org。查看界面显示的错误和 Coverage；不完整采集不能被当作 No Access。</p>
