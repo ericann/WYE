@@ -1,0 +1,107 @@
+name: Validate Wye website
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+      - ".github/workflows/site-check.yml"
+  push:
+    branches:
+      - main
+      - site/wye-official-site
+    paths:
+      - "docs/**"
+      - ".github/workflows/site-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validate HTML pages and local links
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          root = Path("docs").resolve()
+          html_files = sorted(root.rglob("*.html"))
+          errors = []
+          parsed = {}
+
+          class PageParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.links = []
+                  self.lang = None
+                  self.title_seen = False
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "html":
+                      self.lang = attrs.get("lang")
+                  if tag == "title":
+                      self.title_seen = True
+                  for attr in ("href", "src"):
+                      value = attrs.get(attr)
+                      if value:
+                          self.links.append(value)
+                  for attr in ("id", "name"):
+                      value = attrs.get(attr)
+                      if value:
+                          self.ids.add(value)
+
+          def parse_page(path):
+              if path not in parsed:
+                  parser = PageParser()
+                  parser.feed(path.read_text(encoding="utf-8"))
+                  parsed[path] = parser
+              return parsed[path]
+
+          if not html_files:
+              raise SystemExit("No HTML pages found under docs/")
+
+          for page in html_files:
+              parser = parse_page(page)
+              if not parser.lang:
+                  errors.append(f"{page.relative_to(root)}: missing html lang attribute")
+              if not parser.title_seen:
+                  errors.append(f"{page.relative_to(root)}: missing title element")
+
+              for raw in parser.links:
+                  url = urlsplit(raw.strip())
+                  if url.scheme or url.netloc or not url.path:
+                      continue
+                  target_path = (page.parent / unquote(url.path)).resolve()
+                  if url.path.startswith("/"):
+                      target_path = (root / unquote(url.path).lstrip("/")).resolve()
+                  if target_path.is_dir():
+                      target_path = target_path / "index.html"
+                  if not target_path.suffix:
+                      target_path = target_path / "index.html"
+                  if not target_path.is_relative_to(root):
+                      errors.append(f"{page.relative_to(root)}: link escapes docs/: {raw}")
+                      continue
+                  if not target_path.is_file():
+                      errors.append(f"{page.relative_to(root)}: missing local target: {raw}")
+                      continue
+                  if url.fragment and target_path.suffix.lower() == ".html":
+                      fragment = unquote(url.fragment)
+                      if fragment not in parse_page(target_path).ids:
+                          errors.append(f"{page.relative_to(root)}: missing anchor #{fragment} in {target_path.relative_to(root)}")
+
+          if errors:
+              print("\\n".join(errors))
+              raise SystemExit(f"Website validation failed with {len(errors)} issue(s).")
+
+          print(f"Validated {len(html_files)} HTML pages; all local links and anchors resolve.")
+          PY
