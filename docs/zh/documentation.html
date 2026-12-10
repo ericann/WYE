@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Wye 完整使用指南：连接 Salesforce Org、使用 Workspace、分析权限、执行 Bulk API 2.0 和搜索 Metadata。"><meta name="theme-color" content="#101b22"><meta property="og:type" content="website"><meta property="og:site_name" content="Wye"><meta property="og:title" content="使用文档 — Wye"><meta property="og:description" content="Wye Salesforce 工作空间的实际操作指南。"><link rel="canonical" href="https://ericann.github.io/WYE/zh/documentation.html"><link rel="alternate" hreflang="en" href="https://ericann.github.io/WYE/documentation.html"><link rel="alternate" hreflang="zh-CN" href="https://ericann.github.io/WYE/zh/documentation.html"><link rel="alternate" hreflang="x-default" href="https://ericann.github.io/WYE/documentation.html"><title>使用文档 — Wye</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Wye 完整使用指南：连接 Salesforce Org、使用 Workspace、分析权限、执行 Bulk API 2.0 和搜索 Metadata。"><meta name="theme-color" content="#101b22"><meta property="og:type" content="website"><meta property="og:site_name" content="Wye"><meta property="og:title" content="使用文档 — Wye"><meta property="og:description" content="Wye Salesforce 工作空间的实际操作指南。"><link rel="canonical" href="https://ericann.github.io/WYE/zh/documentation.html"><link rel="alternate" hreflang="en" href="https://ericann.github.io/WYE/documentation.html"><link rel="alternate" hreflang="zh-CN" href="https://ericann.github.io/WYE/zh/documentation.html"><link rel="alternate" hreflang="x-default" href="https://ericann.github.io/WYE/documentation.html"><title>使用文档 — Wye</title><link rel="icon" href="../wye-icon-128.png" type="image/png"><link rel="stylesheet" href="../site.css"></head>
 <body><header class="site-header"><a class="brand" href="./index.html">Wye</a><nav aria-label="主导航"><a href="./features.html">功能</a><a href="./documentation.html">使用文档</a><a href="./use-cases.html">应用场景</a><a href="./changelog.html">更新日志</a><a href="./blog.html">文章</a></nav><div class="header-actions"><a class="language-switch" href="../documentation.html" lang="en">EN</a><a class="nav-cta" href="https://github.com/ericann/WYE">GitHub ↗</a></div></header>
 <main><section class="page-hero"><div class="wrap"><p class="eyebrow">WYE 使用指南</p><h1>从连接 Org 到有上下文地执行操作。</h1><p>配置 Salesforce Org 工作上下文，执行数据操作，调查访问权限，并理解 Wye 返回的分析证据。</p></div></section><div class="wrap content">
-<div class="callout"><strong>开始之前。</strong> Wye 使用你授权的 Salesforce 用户权限，不会为该用户授予额外的 Salesforce 权限。执行查询、批量操作、清理 Debug Log 或权限调查前，请确认目标 Org。界面标签和可用操作可能随安装的扩展版本有所变化。</div>
+<div class="callout"><strong>开始之前。</strong> Wye 使用你授权的 Salesforce 账号连接 Org。连接一个或多个 Org 后，即可在 Side Panel 或 Workspace 中选择工作目标。</div>
 <h2>本页目录</h2><ul><li><a href="#install">安装与打开 Wye</a></li><li><a href="#orgs">连接与管理 Salesforce Org</a></li><li><a href="#workspace">Workspace：SOQL、REST、Debug 与 History</a></li><li><a href="#permission">Permission Analysis 权限分析</a></li><li><a href="#audit">导出 Audit 审计报告</a></li><li><a href="#batch">Batch：Bulk API 2.0</a></li><li><a href="#metadata">Metadata Search 元数据搜索</a></li><li><a href="#troubleshooting">问题排查与安全反馈</a></li></ul>
 
 <h2 id="install">1. 安装与打开 Wye</h2><ol><li>Wye 2.0 发布后，从对应的 Chrome Web Store 页面安装扩展。</li><li>建议将 Wye 固定到 Chrome 工具栏，便于访问。</li><li>打开 Salesforce 页面，登录准备操作的 Org。</li><li>点击 Chrome 工具栏中的 Wye 扩展，打开 Side Panel。</li><li>检查顶部连接状态和 Org 名称。如果尚未连接 Org，请继续阅读<a href="#orgs">连接与管理 Salesforce Org</a>。</li><li>通过 Side Panel 导航进入 Home、Batch、Workspace 或 Settings。</li></ol>
@@ -12,8 +12,8 @@
 <h3>连接一个 Org</h3><ol><li>在 Wye Side Panel 中打开 <strong>Settings</strong>。</li><li>在 <strong>Org Connection Management</strong> 区域选择连接方式。</li><li>选择 <strong>Sandbox</strong>，通过 Salesforce 测试环境登录入口授权；选择 <strong>Production</strong>，通过生产环境登录入口授权；选择 <strong>Follow Opened Org</strong>，使用浏览器当前打开的 Salesforce Org。</li><li>点击 <strong>Launch OAuth</strong>。</li><li>按 Salesforce 提示完成登录并批准授权。</li><li>授权流程返回 Wye 后，确认该 Org 出现在 <strong>Org List</strong> 中。</li></ol>
 <p>可以重复上述步骤连接多个 Org。每个已连接 Org 都会单独显示在列表中。</p>
 <h3>识别和切换 Org</h3><ul><li><strong>Org Host</strong>：Salesforce Org 对应的 Host。</li><li><strong>Alias</strong>：可编辑的显示名称，例如 <code>Production</code>、<code>UAT</code> 或 <code>Dev</code>。</li><li><strong>Group</strong>：可编辑的分组标签，用于整理多个 Org。</li><li>通过 Org List 中的 <strong>Switch</strong>，或顶部 Org 选择器切换当前 Active Org。</li><li>通过 Org List 中的 <strong>Remove</strong> 移除已连接 Org。</li></ul>
-<p>切换后，请检查顶部显示的 Org 名称。Alias 和 Group 只用于整理列表，不会改变 Salesforce Org 或其权限。已连接的 Org 也可能因为授权过期而需要重新授权。</p>
-<h3>Workspace 的目标 Org</h3><p>Workspace 有独立的 <strong>Execute in</strong> 选择器：</p><ul><li><strong>Default · Follow Side Panel</strong>：跟随 Side Panel 当前选中的 Org。</li><li>选择列表中的某个已连接 Org：将 Workspace 操作固定到该 Org。</li></ul><p>执行请求前请检查该选择器。如果 Workspace 已明确选择某个 Org，不要假设 Side Panel 切换后 Workspace 目标也会自动改变。</p>
+<p>Alias 和 Group 用于整理 Org 列表。授权过期时，可以在 Settings 中重新连接该 Org。</p>
+<h3>Workspace 的目标 Org</h3><p>Workspace 有独立的 <strong>Execute in</strong> 选择器：</p><ul><li><strong>Default · Follow Side Panel</strong>：跟随 Side Panel 当前选中的 Org。</li><li>选择列表中的某个已连接 Org：将 Workspace 操作固定到该 Org。</li></ul><p>执行请求前，在这里选择目标 Org。默认选项会跟随 Side Panel 当前选择。</p>
 
 <h2 id="workspace">3. Workspace</h2>
 <p>在 Side Panel 导航中打开 <strong>Workspace</strong>。Workspace 会在独立窗口中打开，提供 Permission、SOQL、REST API、Debug 和 History 视图。请保持 Side Panel 打开，以维持 Workspace 与 Wye 的连接。</p>
@@ -22,7 +22,7 @@
 <h3>发送 REST API 请求</h3><ol><li>选择 <strong>REST API</strong>。</li><li>选择 HTTP 方法：GET、POST、PATCH、PUT 或 DELETE。</li><li>输入以 <code>/</code> 开头的 Salesforce REST 相对资源路径，例如 <code>/sobjects/Account/describe</code>。</li><li>根据资源要求配置 <strong>Params</strong>、<strong>Headers</strong> 和 <strong>Body</strong>。</li><li>点击 <strong>Send</strong>，检查响应状态、耗时、Headers 和 Body。</li></ol>
 <p>请使用当前 Org 和 API 版本支持的资源。授权的 Salesforce 用户必须具有该请求所需的 API 和对象权限。</p>
 <h3>清理 Apex Debug Logs</h3><ol><li>选择 <strong>Debug</strong>。</li><li>在 <strong>Execute in</strong> 中确认目标 Org。</li><li>点击 <strong>Clear Debug Logs</strong>，等待操作完成。</li><li>查看返回的 Log 数量和总大小（如果有）。</li></ol>
-<div class="callout"><strong>这是破坏性操作：</strong>清理日志会删除目标 Salesforce Org 中的 ApexLog 记录。执行前请确认 Org，并确保这些日志不再需要。当前 Debug 视图用于清理日志，不提供 Trace Flag 管理、自动日志捕获或 Anonymous Apex 编辑器。</div>
+<div class="callout"><strong>说明：</strong>Clear Debug Logs 会删除所选 Org 中的 ApexLog 记录。当前 Debug 视图主要用于日志清理。</div>
 <h3>查看 History</h3><ol><li>选择 <strong>History</strong>。</li><li>查看之前的 SOQL 请求、REST API 请求和 Debug Log 清理操作。</li><li>选择一条历史记录，返回关联视图并检查可用的请求详情、结果或清理摘要。</li></ol>
 <p>History 需要 Workspace 与 Side Panel Host 保持连接。如果 Side Panel 已关闭或不可用，Workspace 可能无法加载历史记录。</p>
 
@@ -36,32 +36,32 @@
 <h4>Record Exposure（记录暴露）</h4><p>用于调查多条指定 Record 及其解析出的用户上下文。添加一个或多个 Record ID 或记录 URL。Wye 会自动解析 Record Object。也可以提供可选 Users 作为额外上下文。该场景以 Record Scope 为分析输入；Object 和 Field 选择不会作为该场景的分析范围提交。</p>
 <h3>执行并查看结果</h3><ol><li>选择分析场景卡片。</li><li>根据场景要求输入 Users、Objects、Fields 和/或 Records。</li><li>等待 Object 和 Field 元数据加载完成。如有字段元数据错误，先处理错误再执行。</li><li>点击 <strong>Run Analysis</strong>。</li><li>等待执行状态结束，查看 Core Conclusion 和摘要。</li><li>使用 <strong>Overview</strong>、<strong>Matrix</strong>、<strong>List</strong> 和 <strong>Tree</strong>，从不同呈现方式检查返回事实。</li><li>在 Tree 中使用展开/折叠操作；存在多个 Root 时，可以选择要查看的 Root。</li></ol>
 <p>切换场景会保留已经输入的内容，但不同场景的必需范围不同。问题或目标发生变化时，调整输入并重新执行分析。</p>
-<h3>正确理解分析结果</h3><ul><li>Object Permission 和 Record Access 是不同问题。Read、Create、Edit、Delete、View All、Modify All 分别表示不同权限事实。</li><li>所选 Fields 定义字段分析范围。没有选择某个 Field，<strong>不代表</strong>用户没有该字段权限。</li><li>应结合结论、Evidence/Providers、Record Evaluations 和 Coverage 一起理解结果。</li><li>Partial 或 Incomplete 表示部分必要数据未能确认，不应自动视为 No Access。</li><li>Permission Analysis 用于诊断，不会修改 Salesforce 权限、分配关系、共享设置或记录。</li></ul>
-<div class="callout"><strong>分析覆盖边界。</strong> Wye 展示能够采集和评估的事实与关系。Salesforce 访问还可能取决于当前分析范围之外的机制或数据。重要的管理决策应直接在 Salesforce 中核实。不能把缺失证据解释为拒绝访问的证明。</div>
+<h3>正确理解分析结果</h3><ul><li>Object Permission 和 Record Access 是不同问题。Read、Create、Edit、Delete、View All、Modify All 分别表示不同权限事实。</li><li>所选 Fields 定义字段分析范围。没有选择某个 Field，<strong>不代表</strong>用户没有该字段权限。</li><li>应结合结论、Evidence/Providers、Record Evaluations 和 Coverage 一起理解结果。</li><li>结果中的 Coverage 信息会说明本次分析实际覆盖的范围。</li><li>Permission Analysis 用于诊断，不会修改 Salesforce 权限、分配关系、共享设置或记录。</li></ul>
+<p>结合 Coverage 信息阅读分析结果，可以了解本次分析覆盖了哪些内容。</p>
 
 <h2 id="audit">5. 导出 Permission Audit 审计报告</h2><p>Audit 导出使用 Core 保留的分析结果及其审计快照。必须先完成分析；当对应结果就绪后，才会显示导出操作。</p>
 <h3>导出 CSV</h3><ol><li>完成一次 Permission Analysis，并确认结果已经就绪。</li><li>点击 <strong>Export CSV</strong>。</li><li>保存下载文件，使用电子表格或文本编辑器打开。</li><li>检查分析范围、用户、Provider Object 权限、Provider Field 权限、用户有效权限、Record Evaluations 和 Coverage 等部分。</li></ol>
 <h3>打印或保存 PDF</h3><ol><li>完成 Permission Analysis，并确认结果已经就绪。</li><li>点击 <strong>Print / Save PDF</strong>。</li><li>如果浏览器询问，请允许 Wye 打开弹窗。随后会打开报告窗口。</li><li>在浏览器打印对话框中选择打印机，或选择 <strong>Save as PDF</strong>。</li><li>检查分页并保存报告。</li></ol>
-<p>导出文件描述的是生成时捕获的分析快照。Salesforce 权限和共享配置之后可能发生变化；报告不能证明相同访问状态会永久保持。请将导出的审计文件保存在适当的受保护位置。</p>
+<p>每份导出报告都对应生成时捕获的分析结果。</p>
 
 <h2 id="batch">6. Batch — Bulk API 2.0</h2>
 <p>在 Side Panel 中打开 <strong>Batch</strong>。Batch 提供两个工作流：Bulk API 2.0 Query 和 Bulk API 2.0 Ingest。两者都针对当前 Active Org 执行，因此开始前请检查顶部 Org。</p>
 <h3>Bulk API 2.0 Query</h3><ol><li>在 <strong>Bulk API 2.0 Query</strong> 中选择目标 Object。</li><li>选择需要检索的 Fields。Wye 可以根据选中的 Object 和 Fields 生成基础 SOQL。</li><li>检查并编辑 SOQL，例如：<code>SELECT Id, Name FROM Account</code>。</li><li>输入检索结果的文件名。</li><li>点击 <strong>Retrieve</strong>。</li><li>等待进度完成；出现结果文件下载入口后，下载并检查文件。</li></ol>
 <h3>Bulk API 2.0 Ingest</h3><ol><li>在 <strong>Bulk API 2.0 Ingest</strong> 中选择操作：INSERT、UPDATE、UPSERT、DELETE 或 HARD DELETE。</li><li>选择目标 Object API Name。可选对象取决于 Salesforce 对该操作的能力支持。</li><li>选择 CSV 文件。文件选择器接受 CSV 文件。</li><li>检查 CSV 表头是否与目标 Object 的字段 API Name 一致，行数据是否符合字段要求。</li><li>点击 <strong>Start Ingest</strong>。</li><li>等待进度和完成提示。若提供成功及失败结果文件，请下载并检查。</li></ol>
 <p>UPDATE 和 DELETE 操作需要提供 Salesforce 要求的记录标识。UPSERT 需要提供当前版本所支持的 Bulk API Job 配置要求的匹配字段及对应值。不要因为文件上传成功就认为所有行均执行成功；应检查 Job 结果及逐行结果文件。</p>
-<div class="callout"><strong>生产环境安全提醒。</strong> Bulk 操作可能创建、修改或删除 Salesforce 数据。建议先在 Sandbox 和少量 CSV 数据上测试。提交前再次确认 Org、Object、操作类型、CSV 表头和记录 ID。HARD DELETE 无法通过常规 Salesforce 回收站恢复，只有在理解后果且 Org 允许时才使用。</div>
+<div class="callout"><strong>建议：</strong>首次导入时，可以先在 Sandbox 中使用少量 CSV 测试。提交前检查 Org、Object 和操作类型。HARD DELETE 会永久删除记录，请谨慎使用。</div>
 
 <h2 id="metadata">7. Metadata Search 元数据搜索</h2>
 <p>Metadata Search 位于 Side Panel 的 <strong>Home</strong> 视图，用于搜索当前连接 Salesforce Org 中的 Metadata。</p><ol><li>检查顶部显示的 Active Org。</li><li>打开 <strong>Home</strong>。</li><li>选择搜索范围：<strong>All</strong>、<strong>Objects</strong>、<strong>Fields</strong>、<strong>Apex Classes</strong>、<strong>Apex Triggers</strong>、<strong>Visualforce Pages</strong>、<strong>Visualforce Components</strong>、<strong>Aura Components</strong>、<strong>Lightning Web Components</strong>、<strong>Flows</strong>、<strong>Validation Rules</strong> 或 <strong>Permission Sets</strong>。</li><li>在搜索框输入名称或关键词，结果会随输入更新。</li><li>展开结果分组，查看匹配项。</li><li>选择一项，在 Wye 支持的情况下聚焦或打开对应资源。</li><li>如果分组显示还有更多结果，点击 <strong>Load more</strong>。</li></ol>
-<p>搜索结果取决于当前 Org 暴露的 Metadata，以及已连接 Salesforce 用户的访问权限。没有搜索结果不一定意味着资源不存在；请核实当前 Org、搜索范围和 Salesforce 用户权限。</p>
+<p>搜索结果取决于当前 Org 中可用的 Metadata，以及已连接 Salesforce 用户的访问范围。</p>
 
-<h2 id="troubleshooting">8. 问题排查与安全反馈</h2>
+<h2 id="troubleshooting">8. 问题排查</h2>
 <h3>Wye 没有显示预期的 Org</h3><ul><li>打开 Settings → Org Connection Management，为目标 Production 或 Sandbox 环境完成 OAuth。</li><li>确认 OAuth 流程已返回 Wye，并且 Org 出现在 Org List 中。</li><li>检查顶部 Active Org，以及 Workspace 的 Execute in 选择器。</li></ul>
 <h3>Workspace 提示 Side Panel 不可用</h3><p>重新打开 Wye Side Panel，并在使用 Workspace 时保持其打开。Workspace 依赖 Side Panel Host 提供 Salesforce Session 和 Core 服务。</p>
 <h3>SOQL 或 REST 请求失败</h3><p>检查目标 Org、SOQL 语法或 REST 资源路径、HTTP 方法、请求 Body，以及当前 Salesforce 用户的 API 权限。</p>
 <h3>Permission Analysis 无法执行或返回不完整数据</h3><p>检查所选场景是否提供必需的 Users、Objects 和/或 Records。等待 Object/Field 元数据加载完成。确认 ID 和 URL 属于当前 Org。查看界面显示的错误和 Coverage；不完整采集不能被当作 No Access。</p>
 <h3>Batch Job 执行失败</h3><p>检查 Active Org、操作类型、目标 Object、CSV 格式、字段 API Name 和 Record ID。应检查 Job 的成功与失败结果，而不能只依赖进度提示。</p>
-<h3>提交可复现的问题</h3><p>请提供 Wye 版本、Chrome 版本、Salesforce 环境类型、受影响模块、复现步骤和脱敏后的错误信息。可以通过 <a href="https://github.com/ericann/WYE/issues">GitHub Issues</a> 提交问题。</p>
-<div class="callout"><strong>保护 Salesforce 数据。</strong> 不要在公开 Issue 中附上 Access Token、Refresh Token、Session Cookie、密码、客户记录、个人数据或 Org 机密配置。分享前请对截图和导出文件进行脱敏。</div>
+<h3>提交可复现的问题</h3><p>提交问题时，请附上 Wye 和 Chrome 版本、受影响模块、复现步骤及已移除敏感信息的错误内容。可以通过 <a href="https://github.com/ericann/WYE/issues">GitHub Issues</a> 提交问题。</p>
+
 <h2>相关资源</h2><ul><li><a href="./features.html">Wye 功能与能力边界</a></li><li><a href="./use-cases.html">应用场景</a></li><li><a href="./changelog.html">版本更新记录</a></li><li><a href="./privacy.html">隐私政策</a></li><li><a href="https://github.com/ericann/WYE">Wye GitHub 项目</a></li></ul>
 </div></main><footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="./index.html">Wye</a><span>Salesforce Runtime Workspace</span><div><a href="./privacy.html">隐私</a><a href="https://github.com/ericann/WYE">GitHub</a></div></div><div class="wrap copyright">© 2026 Wye. 为 Salesforce 专业人士打造。</div></footer></body></html>
