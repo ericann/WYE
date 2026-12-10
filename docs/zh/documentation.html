@@ -9,9 +9,9 @@
 <p>使用独立 Workspace 窗口时，请保持 Side Panel 打开。Workspace 通过 Side Panel Host 使用当前 Salesforce Session 和 Wye Core 服务。</p>
 
 <h2 id="orgs">2. 连接与管理 Salesforce Org</h2>
-<h3>连接一个 Org</h3><ol><li>在 Wye Side Panel 中打开 <strong>Settings</strong>。</li><li>在 <strong>Org Connection Management</strong> 区域选择连接方式。</li><li>选择 <strong>Sandbox</strong>，通过 Salesforce 测试环境登录入口授权；选择 <strong>Production</strong>，通过生产环境登录入口授权；选择 <strong>Follow Opened Org</strong>，使用浏览器当前打开的 Salesforce Org。</li><li>点击 <strong>Launch OAuth</strong>。</li><li>按 Salesforce 提示完成登录并批准授权。</li><li>授权流程返回 Wye 后，确认该 Org 出现在 <strong>Org List</strong> 中。</li></ol>
-<p>可以重复上述步骤连接多个 Org。每个已连接 Org 都会单独显示在列表中。</p>
-<h3>识别和切换 Org</h3><ul><li><strong>Org Host</strong>：Salesforce Org 对应的 Host。</li><li><strong>Alias</strong>：可编辑的显示名称，例如 <code>Production</code>、<code>UAT</code> 或 <code>Dev</code>。</li><li><strong>Group</strong>：可编辑的分组标签，用于整理多个 Org。</li><li>通过 Org List 中的 <strong>Switch</strong>，或顶部 Org 选择器切换当前 Active Org。</li><li>通过 Org List 中的 <strong>Remove</strong> 移除已连接 Org。</li></ul>
+<h3>连接一个 Org</h3><ol><li>在 Wye Side Panel 中打开 <strong>Settings</strong>。</li><li>在 <strong>Org Connection Management</strong> 区域选择连接方式。</li><li>选择 <strong>Sandbox</strong>，通过 Salesforce 测试环境登录入口授权；选择 <strong>Production</strong>，通过生产环境登录入口授权。</li><li>点击 <strong>Launch OAuth</strong>。</li><li>按 Salesforce 提示完成登录并批准授权。</li><li>授权流程返回 Wye 后，确认该 Org 出现在 <strong>Org List</strong> 中。</li></ol>
+<p>可以重复上述步骤连接多个 Org。每个已连接 Org 都会单独显示在列表中。当前版本支持 Sandbox 和 Production OAuth 流程；Follow Opened Org 尚不是可用的连接方式。</p>
+<h3>识别和切换 Org</h3><ul><li><strong>Org Host</strong>：Salesforce Org 对应的 Host。</li><li><strong>Alias</strong>：可编辑的显示名称，例如 <code>Production</code>、<code>UAT</code> 或 <code>Dev</code>。</li><li><strong>Group</strong>：可编辑的分组标签，用于整理多个 Org。</li><li>使用 Settings 中的 <strong>Connection</strong> 选择器切换当前 Active Org。</li></ul>
 <p>Alias 和 Group 用于整理 Org 列表。授权过期时，可以在 Settings 中重新连接该 Org。</p>
 <h3>Workspace 的目标 Org</h3><p>Workspace 有独立的 <strong>Execute in</strong> 选择器：</p><ul><li><strong>Default · Follow Side Panel</strong>：跟随 Side Panel 当前选中的 Org。</li><li>选择列表中的某个已连接 Org：将 Workspace 操作固定到该 Org。</li></ul><p>执行请求前，在这里选择目标 Org。默认选项会跟随 Side Panel 当前选择。</p>
 
@@ -23,8 +23,8 @@
 <p>请使用当前 Org 和 API 版本支持的资源。授权的 Salesforce 用户必须具有该请求所需的 API 和对象权限。</p>
 <h3>清理 Apex Debug Logs</h3><ol><li>选择 <strong>Debug</strong>。</li><li>在 <strong>Execute in</strong> 中确认目标 Org。</li><li>点击 <strong>Clear Debug Logs</strong>，等待操作完成。</li><li>查看返回的 Log 数量和总大小（如果有）。</li></ol>
 <div class="callout"><strong>说明：</strong>Clear Debug Logs 会删除所选 Org 中的 ApexLog 记录。当前 Debug 视图主要用于日志清理。</div>
-<h3>查看 History</h3><ol><li>选择 <strong>History</strong>。</li><li>查看之前的 SOQL 请求、REST API 请求和 Debug Log 清理操作。</li><li>选择一条历史记录，返回关联视图并检查可用的请求详情、结果或清理摘要。</li></ol>
-<p>History 需要 Workspace 与 Side Panel Host 保持连接。如果 Side Panel 已关闭或不可用，Workspace 可能无法加载历史记录。</p>
+<h3>查看 History</h3><ol><li>选择 <strong>History</strong>。</li><li>查看之前的 SOQL 请求、REST API 请求和 Debug Log 清理操作。</li><li>选择一条历史记录，在 History 视图中查看请求详情、执行结果、状态以及可用的日志清理摘要。</li></ol>
+<p>History 需要 Workspace 与 Side Panel Host 保持连接。它显示当前连接运行时中可用的 API 和 Debug WorkContext，并非永久历史归档；Host 断开连接时，Workspace 会清空当前显示的历史列表。</p>
 
 <h2 id="permission">4. Permission Analysis 权限分析</h2>
 <p>在 Workspace 中打开 <strong>Permission</strong>。选择四种独立分析场景之一。左侧是输入区域，右侧显示 Core 返回的分析结果。</p>
@@ -34,7 +34,7 @@
 <h4>User Compare（用户比较）</h4><p>用于比较<strong>恰好两名不同用户</strong>。添加两个 User，并至少选择一个 Object。选择需要比较的 Fields。结果会并列展示两名用户的有效权限，便于检查差异。</p>
 <h4>Resource Exposure（资源暴露）</h4><p>从资源出发，调查选定 Object 对应的用户和授权 Provider。选择一个或多个 Object 及相关 Fields。可选输入 Users 用于提供 Provider 范围的起点；Core 会独立解析分析所需的完整分配用户范围。查看 Provider Population 及 Object/User 结果投影。</p>
 <h4>Record Exposure（记录暴露）</h4><p>用于调查多条指定 Record 及其解析出的用户上下文。添加一个或多个 Record ID 或记录 URL。Wye 会自动解析 Record Object。也可以提供可选 Users 作为额外上下文。该场景以 Record Scope 为分析输入；Object 和 Field 选择不会作为该场景的分析范围提交。</p>
-<h3>执行并查看结果</h3><ol><li>选择分析场景卡片。</li><li>根据场景要求输入 Users、Objects、Fields 和/或 Records。</li><li>等待 Object 和 Field 元数据加载完成。如有字段元数据错误，先处理错误再执行。</li><li>点击 <strong>Run Analysis</strong>。</li><li>等待执行状态结束，查看 Core Conclusion 和摘要。</li><li>使用 <strong>Overview</strong>、<strong>Matrix</strong>、<strong>List</strong> 和 <strong>Tree</strong>，从不同呈现方式检查返回事实。</li><li>在 Tree 中使用展开/折叠操作；存在多个 Root 时，可以选择要查看的 Root。</li></ol>
+<h3>执行并查看结果</h3><ol><li>选择分析场景卡片。</li><li>根据场景要求输入 Users、Objects、Fields 和/或 Records。</li><li>等待 Object 和 Field 元数据加载完成。如有字段元数据错误，先处理错误再执行。</li><li>点击 <strong>Run Analysis</strong>。</li><li>等待执行状态结束，查看 Core Conclusion 和摘要。</li><li>使用 <strong>Overview</strong>、<strong>Matrix</strong>、<strong>List</strong> 和 <strong>Tree</strong>，从不同呈现方式检查返回事实。</li><li>在 List 或 Tree 中选择 Root（如果存在多个）。在 Tree 中使用展开/折叠操作检查 Core 投影结果。</li></ol>
 <p>切换场景会保留已经输入的内容，但不同场景的必需范围不同。问题或目标发生变化时，调整输入并重新执行分析。</p>
 <h3>正确理解分析结果</h3><ul><li>Object Permission 和 Record Access 是不同问题。Read、Create、Edit、Delete、View All、Modify All 分别表示不同权限事实。</li><li>所选 Fields 定义字段分析范围。没有选择某个 Field，<strong>不代表</strong>用户没有该字段权限。</li><li>应结合结论、Evidence/Providers、Record Evaluations 和 Coverage 一起理解结果。</li><li>结果中的 Coverage 信息会说明本次分析实际覆盖的范围。</li><li>Permission Analysis 用于诊断，不会修改 Salesforce 权限、分配关系、共享设置或记录。</li></ul>
 <p>结合 Coverage 信息阅读分析结果，可以了解本次分析覆盖了哪些内容。</p>
@@ -42,18 +42,18 @@
 <h2 id="audit">5. 导出 Permission Audit 审计报告</h2><p>Audit 导出使用 Core 保留的分析结果及其审计快照。必须先完成分析；当对应结果就绪后，才会显示导出操作。</p>
 <h3>导出 CSV</h3><ol><li>完成一次 Permission Analysis，并确认结果已经就绪。</li><li>点击 <strong>Export CSV</strong>。</li><li>保存下载文件，使用电子表格或文本编辑器打开。</li><li>检查分析范围、用户、Provider Object 权限、Provider Field 权限、用户有效权限、Record Evaluations 和 Coverage 等部分。</li></ol>
 <h3>打印或保存 PDF</h3><ol><li>完成 Permission Analysis，并确认结果已经就绪。</li><li>点击 <strong>Print / Save PDF</strong>。</li><li>如果浏览器询问，请允许 Wye 打开弹窗。随后会打开报告窗口。</li><li>在浏览器打印对话框中选择打印机，或选择 <strong>Save as PDF</strong>。</li><li>检查分页并保存报告。</li></ol>
-<p>每份导出报告都对应生成时捕获的分析结果。</p>
+<p>CSV 和 PDF 使用 Core 基于已完成分析快照构建的同一份 Audit Package。UI 只负责将该快照转换为导出格式；导出不会再次向 Salesforce 采集数据，也不会重新计算权限。报告反映的是捕获时的状态，而不是实时权限视图。</p>
 
 <h2 id="batch">6. Batch — Bulk API 2.0</h2>
 <p>在 Side Panel 中打开 <strong>Batch</strong>。Batch 提供两个工作流：Bulk API 2.0 Query 和 Bulk API 2.0 Ingest。两者都针对当前 Active Org 执行，因此开始前请检查顶部 Org。</p>
-<h3>Bulk API 2.0 Query</h3><ol><li>在 <strong>Bulk API 2.0 Query</strong> 中选择目标 Object。</li><li>选择需要检索的 Fields。Wye 可以根据选中的 Object 和 Fields 生成基础 SOQL。</li><li>检查并编辑 SOQL，例如：<code>SELECT Id, Name FROM Account</code>。</li><li>输入检索结果的文件名。</li><li>点击 <strong>Retrieve</strong>。</li><li>等待进度完成；出现结果文件下载入口后，下载并检查文件。</li></ol>
+<h3>Bulk API 2.0 Query</h3><ol><li>在 <strong>Bulk API 2.0 Query</strong> 中选择目标 Object。</li><li>选择需要检索的 Fields。Wye 可以根据选中的 Object 和 Fields 生成基础 SOQL。</li><li>检查并编辑 SOQL，例如：<code>SELECT Id, Name FROM Account</code>。</li><li>输入检索结果的文件名。</li><li>点击 <strong>Retrieve</strong>。</li><li>等待进度完成；出现一个或多个 CSV 结果文件下载入口后，下载并检查文件。Bulk Query 以 CSV 文件交付结果，不会显示在 Workspace 的 Table/JSON 结果查看器中。</li></ol>
 <h3>Bulk API 2.0 Ingest</h3><ol><li>在 <strong>Bulk API 2.0 Ingest</strong> 中选择操作：INSERT、UPDATE、UPSERT、DELETE 或 HARD DELETE。</li><li>选择目标 Object API Name。可选对象取决于 Salesforce 对该操作的能力支持。</li><li>选择 CSV 文件。文件选择器接受 CSV 文件。</li><li>检查 CSV 表头是否与目标 Object 的字段 API Name 一致，行数据是否符合字段要求。</li><li>点击 <strong>Start Ingest</strong>。</li><li>等待进度和完成提示。若提供成功及失败结果文件，请下载并检查。</li></ol>
-<p>UPDATE 和 DELETE 操作需要提供 Salesforce 要求的记录标识。UPSERT 需要提供当前版本所支持的 Bulk API Job 配置要求的匹配字段及对应值。不要因为文件上传成功就认为所有行均执行成功；应检查 Job 结果及逐行结果文件。</p>
+<p>Wye 会检查 CSV 基本结构，包括表头、每行列数一致，以及表头是否存在空列名或重复列名。UPDATE、DELETE 和 HARD DELETE 还会检查是否包含 <code>Id</code> 列。当前实现不会根据 Salesforce Metadata 校验字段 API Name 或字段值，UI 也没有单独的自定义 External ID 选择器。UPSERT 文件仍需满足 Salesforce Bulk API 的匹配要求。不要因为文件上传成功就认为所有行均执行成功；应检查 Job 状态及逐行结果文件。</p>
 <div class="callout"><strong>建议：</strong>首次导入时，可以先在 Sandbox 中使用少量 CSV 测试。提交前检查 Org、Object 和操作类型。HARD DELETE 会永久删除记录，请谨慎使用。</div>
 
 <h2 id="metadata">7. Metadata Search 元数据搜索</h2>
-<p>Metadata Search 位于 Side Panel 的 <strong>Home</strong> 视图，用于搜索当前连接 Salesforce Org 中的 Metadata。</p><ol><li>检查顶部显示的 Active Org。</li><li>打开 <strong>Home</strong>。</li><li>选择搜索范围：<strong>All</strong>、<strong>Objects</strong>、<strong>Fields</strong>、<strong>Apex Classes</strong>、<strong>Apex Triggers</strong>、<strong>Visualforce Pages</strong>、<strong>Visualforce Components</strong>、<strong>Aura Components</strong>、<strong>Lightning Web Components</strong>、<strong>Flows</strong>、<strong>Validation Rules</strong> 或 <strong>Permission Sets</strong>。</li><li>在搜索框输入名称或关键词，结果会随输入更新。</li><li>展开结果分组，查看匹配项。</li><li>选择一项，在 Wye 支持的情况下聚焦或打开对应资源。</li><li>如果分组显示还有更多结果，点击 <strong>Load more</strong>。</li></ol>
-<p>搜索结果取决于当前 Org 中可用的 Metadata，以及已连接 Salesforce 用户的访问范围。</p>
+<p>Metadata Search 位于 Side Panel 的 <strong>Home</strong> 视图，用于搜索当前连接 Salesforce Org 中的 Metadata。</p><ol><li>检查顶部显示的 Active Org。</li><li>打开 <strong>Home</strong>。</li><li>选择搜索范围：<strong>All</strong>、<strong>Objects</strong>、<strong>Fields</strong>、<strong>Apex Classes</strong>、<strong>Apex Triggers</strong>、<strong>Visualforce Pages</strong>、<strong>Visualforce Components</strong>、<strong>Aura Components</strong>、<strong>Lightning Web Components</strong>、<strong>Flows</strong>、<strong>Validation Rules</strong> 或 <strong>Custom Permission Sets</strong>。</li><li>在搜索框输入名称或关键词，结果会随输入更新。</li><li>展开结果分组，查看匹配项。</li><li>选择一项，在 Wye 支持的情况下聚焦或打开对应资源。</li><li>如果分组显示还有更多结果，点击 <strong>Load more</strong>。</li></ol>
+<p>在 Fields 范围内，可以输入 <code>Account.Name</code> 这样的限定名称，将搜索限制在指定 Object。未限定 Object 的字段搜索只覆盖可查询且可检索的 Objects。当前 Permission Set 搜索只返回自定义 Permission Sets。搜索结果取决于当前 Org 中可用的 Metadata，以及已连接 Salesforce 用户的访问范围。</p>
 
 <h2 id="troubleshooting">8. 问题排查</h2>
 <h3>Wye 没有显示预期的 Org</h3><ul><li>打开 Settings → Org Connection Management，为目标 Production 或 Sandbox 环境完成 OAuth。</li><li>确认 OAuth 流程已返回 Wye，并且 Org 出现在 Org List 中。</li><li>检查顶部 Active Org，以及 Workspace 的 Execute in 选择器。</li></ul>
