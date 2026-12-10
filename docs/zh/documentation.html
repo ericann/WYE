@@ -11,7 +11,7 @@
 <h2 id="orgs">2. 连接与管理 Salesforce Org</h2>
 <h3>连接一个 Org</h3><ol><li>在 Wye Side Panel 中打开 <strong>Settings</strong>。</li><li>在 <strong>Org Connection Management</strong> 区域选择连接方式。</li><li>选择 <strong>Sandbox</strong>，通过 Salesforce 测试环境登录入口授权；选择 <strong>Production</strong>，通过生产环境登录入口授权；选择 <strong>Follow Opened Org</strong>，使用浏览器当前打开的 Salesforce Org。</li><li>点击 <strong>Launch OAuth</strong>。</li><li>按 Salesforce 提示完成登录并批准授权。</li><li>授权流程返回 Wye 后，确认该 Org 出现在 <strong>Org List</strong> 中。</li></ol>
 <p>可以重复上述步骤连接多个 Org。每个已连接 Org 都会单独显示在列表中。</p>
-<h3>识别和切换 Org</h3><ul><li><strong>Org Host</strong>：Salesforce Org 对应的 Host。</li><li><strong>Alias</strong>：可编辑的显示名称，例如 <code>Production</code>、<code>UAT</code> 或 <code>Dev</code>。</li><li><strong>Group</strong>：可编辑的分组标签，用于整理多个 Org。</li><li>通过 Org List 中的 <strong>Switch</strong>，或顶部 Org 选择器切换当前 Active Org。</li><li>在当前安装版本提供该操作时，可以通过 Org List 中的 <strong>Remove</strong> 移除已连接 Org。</li></ul>
+<h3>识别和切换 Org</h3><ul><li><strong>Org Host</strong>：Salesforce Org 对应的 Host。</li><li><strong>Alias</strong>：可编辑的显示名称，例如 <code>Production</code>、<code>UAT</code> 或 <code>Dev</code>。</li><li><strong>Group</strong>：可编辑的分组标签，用于整理多个 Org。</li><li>通过 Org List 中的 <strong>Switch</strong>，或顶部 Org 选择器切换当前 Active Org。</li><li>通过 Org List 中的 <strong>Remove</strong> 移除已连接 Org。</li></ul>
 <p>切换后，请检查顶部显示的 Org 名称。Alias 和 Group 只用于整理列表，不会改变 Salesforce Org 或其权限。已连接的 Org 也可能因为授权过期而需要重新授权。</p>
 <h3>Workspace 的目标 Org</h3><p>Workspace 有独立的 <strong>Execute in</strong> 选择器：</p><ul><li><strong>Default · Follow Side Panel</strong>：跟随 Side Panel 当前选中的 Org。</li><li>选择列表中的某个已连接 Org：将 Workspace 操作固定到该 Org。</li></ul><p>执行请求前请检查该选择器。如果 Workspace 已明确选择某个 Org，不要假设 Side Panel 切换后 Workspace 目标也会自动改变。</p>
 
